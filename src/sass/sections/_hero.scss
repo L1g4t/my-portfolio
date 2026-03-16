@@ -1,3 +1,4 @@
+
 #hero {
   min-height: 100vh;
   height: 100vh;
@@ -64,5 +65,42 @@
         font-size: 2rem;
       }
     }
+  }
+
+  .hero-image {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    
+    // Hiệu ứng xuất hiện mượt mà
+    transition: all 0.5s ease-in-out;
+
+    @include respond(tab-port-sm) {
+      padding-top: 3rem; // Tạo khoảng cách khi ảnh bị đẩy xuống dưới chữ trên mobile
+      padding-bottom: 2rem;
+    }
+
+    img {
+      width: 100%;
+      max-width: 350px; // Giới hạn kích thước ảnh vừa phải
+      height: auto;
+      border-radius: 50%; // Tạo hình tròn kiểu Avatar chuyên nghiệp
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); // Đổ bóng sâu cho sang trọng
+      
+      // Hiệu ứng bay nhẹ (Floating) giống các web tech hiện đại
+      animation: floating 3s ease-in-out infinite;
+
+      @include respond(phone) {
+        max-width: 250px; // Nhỏ lại một chút trên điện thoại
+      }
+    }
+  }
+
+  // Keyframes cho hiệu ứng bay
+  @keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
   }
 }
